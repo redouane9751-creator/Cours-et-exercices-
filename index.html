@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cours de M. Chlihi — Espace Élèves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      startup: { typeset: false }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elev: #111a2e;
+      --card: #152038;
+      --card-hover: #1b2946;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #253453;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --accent: #14b8a6;
+      --amber: #f59e0b;
+      --purple: #8b5cf6;
+      --rose: #f43f5e;
+      --mark-bg: #854d0e;
+      --mark-ink: #fef9c3;
+      --th-bg: #1e2d4a;
+      --surface-alt: #0f172a;
+      --hero-grad: linear-gradient(135deg, #172554 0%, #1e3a8a 52%, #0f766e 100%);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-glow: rgba(29, 78, 216, 0.14);
+      --accent: #0f766e;
+      --amber: #b45309;
+      --purple: #6d28d9;
+      --rose: #be123c;
+      --mark-bg: #fef08a;
+      --mark-ink: #0f172a;
+      --th-bg: #e2e8f0;
+      --surface-alt: #f8fafc;
+      --hero-grad: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Top Nav */
+    .topbar {
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      color: var(--ink);
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #14b8a6);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--card-hover);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 1.25rem 0 0.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .crumb {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+      font: inherit;
+      padding: 0.15rem 0.35rem;
+      border-radius: 6px;
+    }
+
+    .crumb:hover { color: var(--ink); background: var(--card); }
+    .crumb.active { color: var(--primary); font-weight: 700; cursor: default; }
+
+    /* Hero */
+    .hero {
+      background: var(--hero-grad);
+      color: #fff;
+      border-radius: 22px;
+      padding: 2.4rem 2rem;
+      margin: 1.2rem 0 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -80px;
+      top: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.35), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hero h1 {
+      margin: 0.45rem 0 0.5rem;
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 1.2rem;
+      max-width: 640px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.02rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+
+    /* Level Cards */
+    .level-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.45rem;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .level-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 28px var(--primary-glow);
+    }
+
+    .level-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .level-card h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .level-meta {
+      margin-top: 0.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Subject Cards */
+    .subject-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.45rem;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .subject-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 0.85rem;
+      color: #fff;
+    }
+
+    .bg-math { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .bg-phys { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .bg-chim { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+
+    /* Lesson Cards */
+    .lesson-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .lesson-card h3 { margin: 0.25rem 0 0.35rem; font-size: 1.15rem; }
+    .lesson-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      border: 0;
+      padding: 0.58rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-teal { background: var(--accent); color: #fff; }
+    .btn-teal:hover { filter: brightness(1.1); }
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn-outline:hover { border-color: var(--primary); }
+
+    /* Lesson Reader View */
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    #searchInput {
+      flex: 1;
+      min-width: 210px;
+      padding: 0.56rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .tab-btn {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .course-card, .ex-card, .graph-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.25rem;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .course-card, .ex-card, .graph-box { opacity: 1; transform: none; animation: none; }
+    }
+
+    .course-card.blue { border-top: 4px solid #3b82f6; }
+    .course-card.teal { border-top: 4px solid #14b8a6; }
+    .course-card.amber { border-top: 4px solid #f59e0b; }
+    .course-card.purple { border-top: 4px solid #8b5cf6; }
+    .course-card.rose { border-top: 4px solid #f43f5e; }
+    .course-card h3 { margin-top: 0; }
+
+    .callout {
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      font-size: 0.9rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      display: block;
+      overflow-x: auto;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 0.42rem 0.55rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    th { background: var(--th-bg); }
+
+    .ex-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .progress-wrap { flex: 1; min-width: 220px; }
+    .progress-label { font-size: 0.86rem; color: var(--muted); font-weight: 600; margin-bottom: 0.3rem; }
+    .progress-bar { height: 9px; background: var(--th-bg); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #14b8a6, #3b82f6); transition: width 0.25s ease; }
+
+    .ex-card { margin-bottom: 1rem; }
+    .ex-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .ex-head h3 { margin: 0; font-size: 1.04rem; }
+    .ex-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .done-label { font-size: 0.86rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+
+    .sol {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.95rem 1.1rem;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+    }
+    .sol.open { display: block; }
+    .sol ul { margin: 0; padding-left: 1.2rem; }
+    .sol li { margin-bottom: 0.5rem; }
+
+    .graph-box { margin-top: 1.2rem; }
+    mark { background: var(--mark-bg); color: var(--mark-ink); padding: 0 2px; border-radius: 3px; }
+
+    /* Modal for Access Code */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 1rem;
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.6rem;
+      width: min(420px, 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+    .modal h3 { margin: 0 0 0.4rem; }
+    .modal p { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
+    .modal input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      outline: none;
+    }
+    .modal-err { color: #f43f5e; font-size: 0.86rem; min-height: 1.2rem; margin-bottom: 0.5rem; }
+
+    main { flex: 1; padding-bottom: 3rem; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--muted);
+      text-align: center;
+      padding: 1.2rem 0;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 1.7rem 1.25rem; }
+      .reader-toolbar { padding: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" id="goHomeBtn" type="button">
+        <span class="brand-icon">MC</span>
+        <span>Cours de M. Chlihi</span>
+      </button>
+      <div class="top-actions">
+        <button id="themeToggle" class="icon-btn" type="button">☀️ Mode clair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav id="breadcrumb" class="breadcrumb" aria-label="Fil d'Ariane"></nav>
+    <div id="appView"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Cours de M. Chlihi — Mathématiques, Physique &amp; Chimie • Espace Élèves
+    </div>
+  </footer>
+
+  <!-- Access Code Modal -->
+  <div id="codeModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTitle">🔒 Accès au niveau</h3>
+      <p id="modalDesc">Entrez le code d'accès fourni par M. Chlihi.</p>
+      <input id="codeInput" type="password" placeholder="Ex : TC2026" autocomplete="off" />
+      <div id="modalError" class="modal-err"></div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button id="modalCancel" class="btn btn-outline" type="button">Annuler</button>
+        <button id="modalSubmit" class="btn btn-primary" type="button">Entrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       1. DONNÉES DU PORTAIL (Niveaux, Codes d'accès, Matières, Cours)
+       Vous pouvez modifier les codes d'accès ci-dessous librement.
+       ============================================================ */
+    const LEVELS = [
+      {
+        id: "3ac",
+        tag: "NIVEAU 1",
+        name: "3e année du collège",
+        code: "3AC2026",
+        subjects: [
+          {
+            id: "math",
+            name: "Mathématiques",
+            icon: "📐",
+            bg: "bg-math",
+            desc: "Algèbre, géométrie, fonctions et théorèmes.",
+            lessons: []
+          },
+          {
+            id: "phys",
+            name: "Physique",
+            icon: "⚡",
+            bg: "bg-phys",
+            desc: "Mécanique, électricité et optique.",
+            lessons: []
+          },
+          {
+            id: "chim",
+            name: "Chimie",
+            icon: "🧪",
+            bg: "bg-chim",
+            desc: "Matériaux, solutions aqueuses et réactions.",
+            lessons: []
+          }
+        ]
+      },
+      {
+        id: "tc",
+        tag: "NIVEAU 2",
+        name: "Tronc commun",
+        code: "TC2026",
+        subjects: [
+          {
+            id: "math",
+            name: "Mathématiques",
+            icon: "📐",
+            bg: "bg-math",
+            desc: "Équations, inéquations, systèmes, fonctions et vecteurs.",
+            lessons: [
+              {
+                id: "eq_ineq_sys",
+                title: "Équations, Inéquations et Systèmes",
+                desc: "Résumé illustré complet (tableaux de signes, Δ, graphique, déterminants, paramètre m, 3 inconnues) + Série N°8 corrigée étape par étape.",
+                badge: "Cours + Série N°8 corrigée",
+                hasFullContent: true
+              }
+            ]
+          },
+          {
+            id: "phys",
+            name: "Physique",
+            icon: "⚡",
+            bg: "bg-phys",
+            desc: "Gravitation, équilibre d'un solide, courant électrique.",
+            lessons: []
+          },
+          {
+            id: "chim",
+            name: "Chimie",
+            icon: "🧪",
+            bg: "bg-chim",
+            desc: "Espèces chimiques, atome et transformations chimiques.",
+            lessons: []
+          }
+        ]
+      },
+      {
+        id: "1bac",
+        tag: "NIVEAU 3",
+        name: "1re année du bac",
+        code: "1BAC2026",
+        subjects: [
+          { id: "math", name: "Mathématiques", icon: "📐", bg: "bg-math", desc: "Logique, suites, dérivabilité et barycentre.", lessons: [] },
+          { id: "phys", name: "Physique", icon: "⚡", bg: "bg-phys", desc: "Travail, énergie, champ magnétique.", lessons: [] },
+          { id: "chim", name: "Chimie", icon: "🧪", bg: "bg-chim", desc: "Quantité de matière et réactions acide-base.", lessons: [] }
+        ]
+      },
+      {
+        id: "2bac",
+        tag: "NIVEAU 4",
+        name: "2e année du bac",
+        code: "2BAC2026",
+        subjects: [
+          { id: "math", name: "Mathématiques", icon: "📐", bg: "bg-math", desc: "Continuité, ln/exp, nombres complexes, intégrales.", lessons: [] },
+          { id: "phys", name: "Physique", icon: "⚡", bg: "bg-phys", desc: "Ondes, nucléaire, dipôles RC/RL/RLC et mécanique.", lessons: [] },
+          { id: "chim", name: "Chimie", icon: "🧪", bg: "bg-chim", desc: "Cinétique, équilibres chimiques et piles.", lessons: [] }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       2. CONTENU COMPLET : Équations, Inéquations et Systèmes
+       ============================================================ */
+    const eqCards = [
+      {
+        color: "blue",
+        title: "I. 1er degré & Tableaux de signes",
+        html: `<p>Pour $ax+b=0$ ($a\\neq 0$), racine $x_0=-\\frac{b}{a}$.</p>
+               <table>
+                 <tr><th>Cas</th><th>$-\\infty$</th><th>$-b/a$</th><th>$+\\infty$</th></tr>
+                 <tr><td>$a>0$</td><td>$-$</td><td>$0$</td><td>$+$</td></tr>
+                 <tr><td>$a<0$</td><td>$+$</td><td>$0$</td><td>$-$</td></tr>
+               </table>`
+      },
+      {
+        color: "teal",
+        title: "II. Second degré & Discriminant $\\Delta$",
+        html: `<p>Forme canonique : $a\\left[(x+\\frac{b}{2a})^2-\\frac{\\Delta}{4a^2}\\right]$, $\\Delta=b^2-4ac$.</p>
+               <table>
+                 <tr><th>$\\Delta$</th><th>Racines</th><th>Factorisation</th><th>Signe de $P(x)$</th></tr>
+                 <tr><td>$&gt;0$</td><td>$x_1, x_2$</td><td>$a(x-x_1)(x-x_2)$</td><td>Signe de $a$ dehors, opposé dedans</td></tr>
+                 <tr><td>$=0$</td><td>$x_0=-\\frac{b}{2a}$</td><td>$a(x-x_0)^2$</td><td>Signe de $a$ sauf en $x_0$</td></tr>
+                 <tr><td>$&lt;0$</td><td>$\\emptyset$</td><td>Impossible</td><td>Signe de $a$ sur $\\mathbb{R}$</td></tr>
+               </table>`
+      },
+      {
+        color: "amber",
+        title: "III. Somme, Produit & Forme",
+        html: `<ul>
+                 <li>Somme : $S = x_1 + x_2 = -\\frac{b}{a}$</li>
+                 <li>Produit : $P = x_1 \\cdot x_2 = \\frac{c}{a}$</li>
+                 <li>Équation associée : $x^2 - Sx + P = 0$</li>
+               </ul>`
+      },
+      {
+        color: "purple",
+        title: "IV. Systèmes 2×2 (Déterminants)",
+        html: `<p>$\\Delta=ab'-a'b$, $\\Delta_x=cb'-c'b$, $\\Delta_y=ac'-a'c$.</p>
+               <ul>
+                 <li>$\\Delta\\neq 0$ (Cramer) : $S=\\left\\{\\left(\\frac{\\Delta_x}{\\Delta};\\frac{\\Delta_y}{\\Delta}\\right)\\right\\}$.</li>
+                 <li>$\\Delta=0$ : $\\emptyset$ si $\\Delta_x\\neq 0$ ou $\\Delta_y\\neq 0$ ; infinité sinon.</li>
+               </ul>`
+      },
+      {
+        color: "rose",
+        title: "V. Équations irrationnelles (4 étapes)",
+        html: `<ol style="margin:0;padding-left:1.15rem;">
+                 <li><strong>Conditions :</strong> $A\\ge 0$ et $B\\ge 0$ pour $\\sqrt{A}=B$.</li>
+                 <li><strong>Élévation au carré :</strong> $A=B^2$.</li>
+                 <li><strong>Résolution</strong> de l'équation obtenue.</li>
+                 <li><strong>Vérification</strong> des conditions initiales.</li>
+               </ol>
+               <div class="callout"><strong>Exemple :</strong> $\\sqrt{3x^2-2x-1}=x \\Rightarrow x=\\frac{1+\\sqrt{3}}{2}$.</div>`
+      },
+      {
+        color: "blue",
+        title: "VI. Valeur absolue",
+        html: `<p>$|u|=u$ si $u\\ge 0$, et $|u|=-u$ si $u\\le 0$.</p>
+               <div class="callout"><strong>Exemple :</strong> $|x-3|=2 \\Rightarrow x-3=\\pm 2 \\Rightarrow S=\\{1;5\\}$.</div>`
+      },
+      {
+        color: "teal",
+        title: "VII. Inéquations : Produit & Quotient",
+        html: `<p>Chercher les zéros du numérateur et les valeurs interdites du dénominateur (double barre $\\|$).</p>
+               <table>
+                 <tr><th>$x$</th><th>$-\\infty$</th><th>$-1$</th><th>$2$</th><th>$+\\infty$</th></tr>
+                 <tr><td>$x+1$</td><td>$-$</td><td>$0$</td><td>$+$</td><td>$+$</td></tr>
+                 <tr><td>$x-2$</td><td>$-$</td><td>$-$</td><td>$0$</td><td>$+$</td></tr>
+                 <tr><td>$\\frac{x+1}{x-2}$</td><td>$+$</td><td>$0$</td><td>$-$ $\\|$</td><td>$+$</td></tr>
+               </table>`
+      },
+      {
+        color: "amber",
+        title: "VIII. Paramètre $m$ & Systèmes à 3 inconnues",
+        html: `<ul>
+                 <li><strong>Paramètre $m$ :</strong> résoudre $\\Delta(m)=0$ puis discuter chaque cas.</li>
+                 <li><strong>3 inconnues :</strong> éliminer une inconnue par combinaison ou substitution pour obtenir un $2\\times 2$.</li>
+               </ul>`
+      },
+      {
+        color: "purple",
+        title: "IX. Systèmes d'inéquations (Graphique)",
+        html: `<p>Tracer chaque droite frontière $(D_i)$ (plein si $\\le,\\ge$, pointillé si $<,>$), tester $O(0;0)$ et garder l'<strong>intersection</strong> des demi-plans solutions.</p>`
+      }
+    ];
+
+    const halfPlaneSvg = `
+      <div class="graph-box">
+        <h3>Méthode graphique — Exemple $(D): 2x+5y=10$</h3>
+        <svg viewBox="0 0 420 200" width="100%" style="max-width:560px;display:block;border:1px solid var(--line);border-radius:10px;">
+          <defs>
+            <pattern id="hatchO" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="10" stroke="#c2410c" stroke-width="2.2" opacity="0.55" />
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="420" height="200" fill="#eff6ff" />
+          <polygon points="0,103 323.33,200 0,200" fill="#ffedd5" />
+          <polygon points="0,103 323.33,200 0,200" fill="url(#hatchO)" />
+          <line x1="40" y1="0" x2="40" y2="200" stroke="#334155" stroke-width="1.6" />
+          <line x1="0" y1="175" x2="420" y2="175" stroke="#334155" stroke-width="1.6" />
+          <line x1="0" y1="103" x2="323.33" y2="200" stroke="#0f172a" stroke-width="2.6" />
+          <circle cx="40" cy="175" r="4" fill="#1d4ed8" />
+          <text x="48" y="191" font-size="12" font-weight="700" fill="#1d4ed8">O(0;0)</text>
+          <circle cx="40" cy="115" r="4.5" fill="#0f172a" />
+          <text x="50" y="112" font-size="12" font-weight="700" fill="#0f172a">B(0;2)</text>
+          <circle cx="240" cy="175" r="4.5" fill="#0f172a" />
+          <text x="247" y="167" font-size="12" font-weight="700" fill="#0f172a">A(5;0)</text>
+          <text x="120" y="185" font-size="12" font-weight="700" fill="#9a3412">2x + 5y ≤ 10</text>
+        </svg>
+        <p style="color:var(--muted);font-size:0.9rem;margin:0.6rem 0 0;">Test avec $O(0;0)$ : $0\\le 10$ (vrai). La zone hachurée est le demi-plan fermé contenant $O$.</p>
+      </div>`;
+
+    const eqExercises = [
+      { id: "c_det", title: "Cours — Systèmes par déterminants", q: "a) $2x+y=3,\\; -3x+10y=7$ ; b) $x+2y=3,\\; 3x+6y=9$ ; c) $x+2y=3,\\; 3x+6y=7$.",
+        sol: ["a) $\\Delta=23\\neq 0 \\Rightarrow S=\\{(1;1)\\}$.", "b) $\\Delta=\\Delta_x=\\Delta_y=0 \\Rightarrow$ infinité de solutions.", "c) $\\Delta=0,\\; \\Delta_x=4\\neq 0 \\Rightarrow S=\\emptyset$."] },
+      { id: "ex1", title: "Série N°8 — Ex. 01 (Équations)", q: "$x^2-2\\sqrt{2}x-2=0$, $\\frac{1}{2}x^2+x+1=0$, $x^2+x+\\frac{1}{4}=0$, $(2x+3)(x^2-4x+3)=0$, $x^4-13x^2+36=0$.",
+        sol: ["$\\Delta=16 \\Rightarrow x=\\sqrt{2}\\pm 2$ ; $\\Delta=-1 \\Rightarrow \\emptyset$ ; $(x+\\frac{1}{2})^2=0 \\Rightarrow \\{-\\frac{1}{2}\\}$.", "Produit nul : $\\{-\\frac{3}{2};1;3\\}$ ; bicarrée ($X=x^2$) : $\\{-3;-2;2;3\\}$."] },
+      { id: "ex2", title: "Série N°8 — Ex. 02 (Somme et produit sans résoudre)", q: "$(4x+3)^2-(3x+1)^2=0$ ; $(2x-1)(3x+5)=11$ ; $7+x=(2x-1)(3x-2)$ ; $x^2=\\sqrt{2}(3x-\\sqrt{2})$.",
+        sol: ["1) $7x^2+18x+8=0 \\Rightarrow S=-\\frac{18}{7},\\; P=\\frac{8}{7}$.", "2) $6x^2+7x-16=0 \\Rightarrow S=-\\frac{7}{6},\\; P=-\\frac{8}{3}$.", "3) $6x^2-8x-5=0 \\Rightarrow S=\\frac{4}{3},\\; P=-\\frac{5}{6}$.", "4) $x^2-3\\sqrt{2}x+2=0 \\Rightarrow S=3\\sqrt{2},\\; P=2$."] },
+      { id: "ex3", title: "Série N°8 — Ex. 03 (Former l'équation)", q: "1) $(-2,3)$ ; 2) $(-\\frac{1}{2},6)$ ; 3) $(\\frac{1}{4},-\\frac{3}{4})$.",
+        sol: ["1) $S=1,\\; P=-6 \\Rightarrow x^2-x-6=0$.", "2) $S=\\frac{11}{2},\\; P=-3 \\Rightarrow 2x^2-11x-6=0$.", "3) $S=-\\frac{1}{2},\\; P=-\\frac{3}{16} \\Rightarrow 16x^2+8x-3=0$."] },
+      { id: "ex4", title: "Série N°8 — Ex. 04 (Résoudre avec S et P)", q: "1) $S=4,P=3$ ; 2) $S=-2,P=-35$ ; 3) $S=-\\frac{1}{2},P=-\\frac{3}{16}$.",
+        sol: ["1) $X^2-4X+3=0 \\;(\\Delta=4) \\Rightarrow \\{1;3\\}$.", "2) $X^2+2X-35=0 \\;(\\Delta=144) \\Rightarrow \\{-7;5\\}$.", "3) $X^2+\\frac{1}{2}X-\\frac{3}{16}=0 \\;(\\Delta=1) \\Rightarrow \\{-\\frac{3}{4};\\frac{1}{4}\\}$."] },
+      { id: "ex5", title: "Série N°8 — Ex. 05 (Inéquations)", q: "$-5x^2+3x-2>0$ ; $-x^2+4x+5\\ge 0$ ; $\\frac{x^2-x-4}{2x^2-x-3}>2$ ; $3x+\\frac{1}{2x}\\le\\frac{5}{2}$ ; $(x-5)(x^2-12x+24)\\ge 0$.",
+        sol: ["1) $\\Delta=-31<0,\\; a<0 \\Rightarrow S=\\emptyset$.", "2) Racines $-1,5 \\Rightarrow S=[-1;5]$.", "3) $\\frac{-3x^2+x+2}{2x^2-x-3}>0 \\Rightarrow S=]-1;-\\frac{2}{3}[\\cup]1;\\frac{3}{2}[$.", "4) $\\frac{6x^2-5x+1}{2x}\\le 0 \\Rightarrow S=]-\\infty;0[\\cup[\\frac{1}{3};\\frac{1}{2}]$.", "5) $S=[6-2\\sqrt{3};5]\\cup[6+2\\sqrt{3};+\\infty[$."] },
+      { id: "ex6", title: "Série N°8 — Ex. 06 (Irrationnelles)", q: "$\\sqrt{3x^2-2x-1}=x$ ; $\\sqrt{x-3}+\\sqrt{x-8}=5$ ; $\\sqrt{x-2}=3-\\sqrt{x+1}$ ; $\\sqrt{3x-4}\\le x+2$.",
+        sol: ["1) $S=\\{\\frac{1+\\sqrt{3}}{2}\\}$.", "2) $x\\ge 8$, carré répété $\\Rightarrow S=\\{12\\}$.", "3) $S=\\{3\\}$.", "4) $x\\ge\\frac{4}{3}$, puis $x^2+x+8\\ge 0$ toujours vrai $\\Rightarrow S=[\\frac{4}{3};+\\infty[$."] },
+      { id: "ex7", title: "Série N°8 — Ex. 07 (Valeur absolue)", q: "$|3-2x|+|x+1|=2$ ; $|6x^2+4x-9|=1$ ; $x^2+6-|3-x|=9$.",
+        sol: ["1) Étude sur $]-\\infty;-1]$, $[-1;\\frac{3}{2}]$, $[\\frac{3}{2};+\\infty[$ $\\Rightarrow S=\\emptyset$.", "2) $S=\\{-\\frac{5}{3};1;\\frac{-1\\pm\\sqrt{13}}{3}\\}$.", "3) $S=\\{-3;2\\}$."] },
+      { id: "ex8", title: "Série N°8 — Ex. 08 (Systèmes 3×3)", q: "a) $x+2y+z=8,\\;x-y-z=-4,\\;x+4y-5z=-6$ ; b) $x+y-z=1,\\;x-y+z=2,\\;-x+y+z=3$.",
+        sol: ["a) $S=\\{(1;2;3)\\}$.", "b) Somme $x+y+z=6 \\Rightarrow S=\\{(\\frac{3}{2};2;\\frac{5}{2})\\}$."] },
+      { id: "ex9", title: "Série N°8 — Ex. 09 (Discussion selon m)", q: "a) $mx-y=2-m,\\;3x+y=-5$ ; b) $mx-3y=5,\\;3x+my=-1$.",
+        sol: ["a) $\\Delta(m)=m+3$. Si $m\\neq -3$, $S=\\{(-1;-2)\\}$. Si $m=-3$, infinité : $y=-3x-5$.", "b) $\\Delta(m)=m^2+9>0$ toujours : $S=\\{\\left(\\frac{5m-3}{m^2+9};\\frac{-m-15}{m^2+9}\\right)\\}$."] },
+      { id: "ex10", title: "Série N°8 — Ex. 10 (Paramètre m)", q: "$3x+(m-1)y=6,\\;2x-3y+4=0$.",
+        sol: ["1) $(1;2)$ solution $\\Rightarrow m=\\frac{5}{2}$.", "2) $m=3 \\Rightarrow S=\\{(\\frac{10}{13};\\frac{24}{13})\\}$ ; $m=\\frac{1}{3} \\Rightarrow S=\\{(\\frac{62}{23};\\frac{72}{23})\\}$."] },
+      { id: "ex11", title: "Série N°8 — Ex. 11 (Graphique)", q: "$3x+2y<3$ et $-x+y<-1$.",
+        sol: ["Tracer les deux droites en pointillé, tester $O(0;0)$ et garder l'intersection ouverte (sommet en $I(1;0)$)."] },
+      { id: "ex12", title: "Série N°8 — Ex. 12 (Racine commune & E)", q: "1) $x^2+x+a=0$ et $x^2+ax+1=0$. 2) $(E): x-2=-\\frac{x}{x+1}$.",
+        sol: ["1) Soustraction : $(a-1)(r-1)=0 \\Rightarrow a=-2$.", "2) $x^2-2=0$ ($D=\\mathbb{R}\\setminus\\{-1\\}$), $m=-\\sqrt{2}, n=\\sqrt{2}$.", "Avec l'équation telle qu'elle est écrite, $\\frac{1}{m}+\\frac{1}{n}=\\frac{m+n}{mn}=\\frac{0}{-2}=0$. Vérifier l'énoncé original."] },
+      { id: "ex13", title: "Série N°8 — Ex. 13 (Application géométrique)", q: "Rectangle de périmètre $28\\text{ m}$ et d'aire $48\\text{ m}^2$.",
+        sol: ["$S=14, P=48 \\Rightarrow X^2-14X+48=0 \\;(\\Delta=4) \\Rightarrow 6\\text{ m}$ et $8\\text{ m}$."] }
+    ];
+
+    /* ============================================================
+       3. ÉTAT & NAVIGATION DU PORTAIL
+       ============================================================ */
+    let state = {
+      view: "home", // home | subjects | lessons | reader
+      levelId: null,
+      subjectId: null,
+      lessonTab: "cours",
+      search: "",
+      allExpanded: false
+    };
+
+    const unlockedLevels = new Set(JSON.parse(localStorage.getItem("chlihi_unlocked") || "[]"));
+    const completedEx = new Set(JSON.parse(localStorage.getItem("chlihi_done") || "[]"));
+    let pendingLevel = null;
+
+    function typesetMath() {
+      if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+        MathJax.startup.promise.then(() => {
+          if (typeof MathJax.typesetPromise === "function") MathJax.typesetPromise();
+        });
+      }
+    }
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlight(html, query) {
+      const q = query.trim();
+      if (!q) return html;
+      const re = new RegExp(`(${escapeRegExp(q)})`, "gi");
+      return html.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => {
+        if (tag || txt.includes("$") || txt.includes("\\")) return m;
+        return txt.replace(re, "<mark>$1</mark>");
+      });
+    }
+
+    function downloadStandaloneLesson() {
+      const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cours-chlihi-equations-inequations-systemes.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderBreadcrumb() {
+      const bc = document.getElementById("breadcrumb");
+      const items = [{ label: "🏠 Accueil", onClick: () => { state.view = "home"; render(); } }];
+      const level = LEVELS.find(l => l.id === state.levelId);
+      const subject = level?.subjects.find(s => s.id === state.subjectId);
+
+      if (level && state.view !== "home") {
+        items.push({ label: level.name, onClick: () => { state.view = "subjects"; render(); } });
+      }
+      if (subject && (state.view === "lessons" || state.view === "reader")) {
+        items.push({ label: subject.name, onClick: () => { state.view = "lessons"; render(); } });
+      }
+      if (state.view === "reader") {
+        items.push({ label: "Équations, Inéquations & Systèmes", active: true });
+      }
+
+      bc.innerHTML = items.map((it, i) => {
+        const sep = i > 0 ? `<span>›</span>` : "";
+        if (it.active || i === items.length - 1) return `${sep}<span class="crumb active">${it.label}</span>`;
+        return `${sep}<button class="crumb" data-crumb="${i}" type="button">${it.label}</button>`;
+      }).join("");
+
+      bc.querySelectorAll("[data-crumb]").forEach(btn => {
+        btn.addEventListener("click", () => items[Number(btn.dataset.crumb)].onClick());
+      });
+    }
+
+    function openCodeModal(level) {
+      pendingLevel = level;
+      document.getElementById("modalTitle").textContent = `🔒 ${level.name}`;
+      document.getElementById("modalDesc").textContent = `Entrez le code d'accès de ce niveau (code par défaut pour tester : ${level.code}).`;
+      document.getElementById("codeInput").value = "";
+      document.getElementById("modalError").textContent = "";
+      document.getElementById("codeModal").classList.add("open");
+      setTimeout(() => document.getElementById("codeInput").focus(), 50);
+    }
+
+    function renderHome() {
+      return `
+        <section class="hero">
+          <div class="hero-eyebrow">ESPACE ÉLÈVES</div>
+          <h1>Cours de M. Chlihi</h1>
+          <p>Mathématiques, physique et chimie, de la 3e année du collège au 2e bac.</p>
+          <div class="pill-row">
+            <span class="pill">📐 Mathématiques</span>
+            <span class="pill">⚡ Physique</span>
+            <span class="pill">🧪 Chimie</span>
+          </div>
+        </section>
+
+        <h2 class="section-title">Choisissez votre niveau</h2>
+        <div class="grid-2">
+          ${LEVELS.map(l => {
+            const isOpen = unlockedLevels.has(l.id);
+            return `
+              <button class="level-card" data-level="${l.id}" type="button">
+                <span class="level-tag">${l.tag}</span>
+                <h3>${l.name}</h3>
+                <span class="level-meta">${isOpen ? "🔓 Déverrouillé — Ouvrir les matières" : "🔒 Entrer le code"}</span>
+              </button>`;
+          }).join("")}
+        </div>`;
+    }
+
+    function renderSubjects() {
+      const level = LEVELS.find(l => l.id === state.levelId);
+      return `
+        <h2 class="section-title">📚 Matières — ${level.name}</h2>
+        <div class="grid-3">
+          ${level.subjects.map(s => `
+            <button class="subject-card" data-subject="${s.id}" type="button">
+              <div class="subject-icon ${s.bg}">${s.icon}</div>
+              <h3 style="margin:0 0 0.35rem;">${s.name}</h3>
+              <p style="margin:0;color:var(--muted);font-size:0.92rem;">${s.desc}</p>
+              <p style="margin:0.85rem 0 0;font-size:0.84rem;font-weight:700;color:var(--primary);">
+                ${s.lessons.length} cours disponible${s.lessons.length > 1 ? "s" : ""} →
+              </p>
+            </button>`).join("")}
+        </div>`;
+    }
+
+    function renderLessons() {
+      const level = LEVELS.find(l => l.id === state.levelId);
+      const subject = level.subjects.find(s => s.id === state.subjectId);
+      if (!subject.lessons.length) {
+        return `
+          <h2 class="section-title">${subject.icon} ${subject.name} — ${level.name}</h2>
+          <div class="course-card" style="opacity:1;transform:none;">
+            <p style="margin:0;color:var(--muted);">Aucun cours n'est encore publié dans cette rubrique. Revenez bientôt !</p>
+          </div>`;
+      }
+      return `
+        <h2 class="section-title">${subject.icon} ${subject.name} — ${level.name}</h2>
+        <div class="grid-2">
+          ${subject.lessons.map(ls => `
+            <article class="lesson-card">
+              <div>
+                <span class="pill" style="background:var(--surface-alt);color:var(--primary);border-color:var(--line);font-size:0.78rem;">${ls.badge}</span>
+                <h3>${ls.title}</h3>
+                <p>${ls.desc}</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" data-open-lesson="${ls.id}" type="button">📖 Ouvrir le cours</button>
+                <button class="btn btn-teal" data-download-lesson="${ls.id}" type="button">⬇️ Télécharger (HTML)</button>
+              </div>
+            </article>`).join("")}
+        </div>`;
+    }
+
+    function renderReader() {
+      const q = state.search.trim().toLowerCase();
+      let contentHtml = "";
+
+      if (state.lessonTab === "cours") {
+        const vis = eqCards.filter(c => (c.title + " " + c.html).toLowerCase().includes(q));
+        contentHtml = `<div class="grid-3">${vis.map((c, i) => `
+          <article class="course-card ${c.color}" style="animation-delay:${i * 0.03}s">
+            <h3>${highlight(c.title, state.search)}</h3>
+            ${highlight(c.html, state.search)}
+          </article>`).join("")}</div>` + (!q || halfPlaneSvg.toLowerCase().includes(q) ? halfPlaneSvg : "");
+      } else {
+        const vis = eqExercises.filter(e => (e.title + " " + e.q + " " + e.sol.join(" ")).toLowerCase().includes(q));
+        const pct = Math.round((completedEx.size / eqExercises.length) * 100);
+        contentHtml = `
+          <div class="ex-controls">
+            <div class="progress-wrap">
+              <div class="progress-label">Progression : ${completedEx.size} / ${eqExercises.length} exercices terminés (${pct}%)</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+            <button id="toggleAllBtn" class="btn btn-teal" type="button">
+              ${state.allExpanded ? "Masquer tous les corrigés" : "Afficher tous les corrigés"}
+            </button>
+          </div>
+          ${vis.map((e, i) => `
+            <article class="ex-card" style="animation-delay:${i * 0.02}s">
+              <div class="ex-head">
+                <h3>${highlight(e.title, state.search)}</h3>
+                <div class="ex-actions">
+                  <label class="done-label">
+                    <input type="checkbox" class="done-check" data-id="${e.id}" ${completedEx.has(e.id) ? "checked" : ""} /> Fait
+                  </label>
+                  <button class="btn btn-primary toggle-sol" data-id="${e.id}" type="button" style="padding:0.4rem 0.8rem;font-size:0.84rem;">Corrigé</button>
+                </div>
+              </div>
+              <p>${highlight(e.q, state.search)}</p>
+              <div id="${e.id}" class="sol ${state.allExpanded ? "open" : ""}">
+                <ul>${e.sol.map(s => `<li>${highlight(s, state.search)}</li>`).join("")}</ul>
+              </div>
+            </article>`).join("")}`;
+      }
+
+      return `
+        <div class="reader-toolbar">
+          <button class="tab-btn ${state.lessonTab === "cours" ? "active" : ""}" data-rtab="cours" type="button">📘 Cours &amp; Tableaux</button>
+          <button class="tab-btn ${state.lessonTab === "exercices" ? "active" : ""}" data-rtab="exercices" type="button">✍️ Exercices &amp; Corrigés</button>
+          <input id="searchInput" type="search" value="${state.search}" placeholder="Filtrer (delta, m, ex 9...)" />
+          <button class="btn btn-outline" id="downloadBtnTop" type="button">⬇️ Télécharger</button>
+        </div>
+        ${contentHtml}`;
+    }
+
+    function render() {
+      renderBreadcrumb();
+      const viewEl = document.getElementById("appView");
+      if (state.view === "home") viewEl.innerHTML = renderHome();
+      else if (state.view === "subjects") viewEl.innerHTML = renderSubjects();
+      else if (state.view === "lessons") viewEl.innerHTML = renderLessons();
+      else viewEl.innerHTML = renderReader();
+
+      bindEvents();
+      typesetMath();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-level]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const level = LEVELS.find(l => l.id === btn.dataset.level);
+          if (unlockedLevels.has(level.id)) {
+            state.levelId = level.id;
+            state.view = "subjects";
+            render();
+          } else {
+            openCodeModal(level);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-subject]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.subjectId = btn.dataset.subject;
+          state.view = "lessons";
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-open-lesson]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.view = "reader";
+          state.lessonTab = "cours";
+          state.search = "";
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-download-lesson], #downloadBtnTop").forEach(btn => {
+        btn.addEventListener("click", downloadStandaloneLesson);
+      });
+
+      document.querySelectorAll("[data-rtab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.lessonTab = btn.dataset.rtab;
+          render();
+        });
+      });
+
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) {
+        searchEl.addEventListener("input", e => {
+          state.search = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const s2 = document.getElementById("searchInput");
+          if (s2) { s2.focus(); s2.setSelectionRange(pos, pos); }
+        });
+      }
+
+      document.querySelectorAll(".toggle-sol").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.dataset.id).classList.toggle("open");
+          typesetMath();
+        });
+      });
+
+      const toggleAll = document.getElementById("toggleAllBtn");
+      if (toggleAll) {
+        toggleAll.addEventListener("click", () => {
+          state.allExpanded = !state.allExpanded;
+          render();
+        });
+      }
+
+      document.querySelectorAll(".done-check").forEach(chk => {
+        chk.addEventListener("change", () => {
+          if (chk.checked) completedEx.add(chk.dataset.id);
+          else completedEx.delete(chk.dataset.id);
+          localStorage.setItem("chlihi_done", JSON.stringify([...completedEx]));
+          render();
+        });
+      });
+    }
+
+    // Modal handlers
+    function submitCode() {
+      if (!pendingLevel) return;
+      const val = document.getElementById("codeInput").value.trim().toUpperCase();
+      if (val === pendingLevel.code.toUpperCase()) {
+        unlockedLevels.add(pendingLevel.id);
+        localStorage.setItem("chlihi_unlocked", JSON.stringify([...unlockedLevels]));
+        document.getElementById("codeModal").classList.remove("open");
+        state.levelId = pendingLevel.id;
+        state.view = "subjects";
+        pendingLevel = null;
+        render();
+      } else {
+        document.getElementById("modalError").textContent = "Code incorrect. Veuillez réessayer.";
+      }
+    }
+
+    document.getElementById("modalSubmit").addEventListener("click", submitCode);
+    document.getElementById("codeInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") submitCode();
+    });
+    document.getElementById("modalCancel").addEventListener("click", () => {
+      document.getElementById("codeModal").classList.remove("open");
+      pendingLevel = null;
+    });
+
+    document.getElementById("goHomeBtn").addEventListener("click", () => {
+      state.view = "home";
+      render();
+    });
+
+    // Theme
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("themeToggle").textContent = t === "light" ? "🌙 Mode sombre" : "☀️ Mode clair";
+      localStorage.setItem("chlihi_theme", t);
+    }
+    applyTheme(localStorage.getItem("chlihi_theme") || "dark");
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    render();
+    window.addEventListener("load", typesetMath);
+  </script>
+</body>
+</html>
